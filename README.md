@@ -13,7 +13,7 @@ NovelStudio là không gian viết tiểu thuyết cá nhân trên Windows. Tác
 | 3 | **Báo cáo cuối kỳ** | [Báo cáo PDF (xem trực tiếp)](submission/Bao_cao_cuoi_ky_NovelStudio_Nhom_4.pdf) · [Báo cáo Word (.docx)](submission/Bao_cao_cuoi_ky_NovelStudio_Nhom_4.docx) |
 | 4 | **Tài liệu hướng dẫn** | [Hướng dẫn cài đặt & sử dụng (PDF)](submission/Huong_dan_cai_dat_va_su_dung_NovelStudio.pdf) và hướng dẫn chi tiết bên dưới |
 | 5 | **Slide thuyết trình** | [Slide thuyết trình (.pptx)](submission/Slide_thuyet_trinh_NovelStudio_Nhom_4.pptx) |
-| 6 | **Video demo** | [Link Video demo (Google Drive)](submission/VIDEO_DEMO.md) *(đang chờ cập nhật link)* |
+| 6 | **Video demo** | [Xem trên Google Drive](https://drive.google.com/drive/folders/1HTVkTfyKD8m_Jn5MhCqfF1N6qpFYOxgY?usp=sharing) · [Chi tiết & mốc thời gian](submission/VIDEO_DEMO.md) |
 
 ## Khởi động từ máy mới (ứng dụng chính)
 

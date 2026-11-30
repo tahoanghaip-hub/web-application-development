@@ -6,7 +6,7 @@
 
 ## Liên kết xem Video Demo
 
-- **Liên kết Google Drive:** *(Đang cập nhật — nhóm sẽ dán link Google Drive chế độ "Bất kỳ ai có đường liên kết đều xem được" vào đây sau khi hoàn tất quay dựng)*
+- **Liên kết Google Drive:** [Thư mục Video Demo NovelStudio (Google Drive)](https://drive.google.com/drive/folders/1HTVkTfyKD8m_Jn5MhCqfF1N6qpFYOxgY?usp=sharing)
 
 ## Nội dung trình bày dự kiến trong Video Demo (8 phút)
 
