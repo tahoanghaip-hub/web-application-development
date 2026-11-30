@@ -1,5 +1,7 @@
 # Kiến trúc và hợp đồng API
 
+> **Lưu ý:** Tài liệu này ghi nhận kiến trúc full-stack ở giai đoạn phát triển ban đầu (6 bảng, trước khi bổ sung xác minh email OTP, quyền riêng tư tác phẩm và bình luận theo chương). Tài liệu thiết kế, sơ đồ Use Case, ERD 8 bảng và danh sách API **bản chốt mới nhất** nằm trong [Báo cáo cuối kỳ (PDF)](../submission/Bao_cao_cuoi_ky_NovelStudio_Nhom_4.pdf).
+
 Người viết cần giữ được nhiều bản của cùng một chương qua các lần mở trình duyệt, dùng nhiều thiết bị và quyết định bản nào độc giả được xem. Trang chủ dành cho khách. Dashboard và thống kê thuộc về tài khoản hiện hành. Admin có thêm quyền xem danh sách tài khoản.
 
 ## Thành phần trên máy chủ Windows

@@ -1,5 +1,7 @@
 # Biên bản kiểm thử và đối chiếu rubric
 
+> **Lưu ý:** Đây là biên bản kiểm thử sơ bộ ngày 26/11/2026 trước khi triển khai kiểm thử đầy đủ trên Docker Desktop. Phiên kiểm thử **bản chốt trên Docker Compose** (đạt **16 PASS, 0 FAIL, 1 NOT RUN** trên 17 ca QA, phủ đủ 10/10 nhóm chức năng tối thiểu của Rubric, kèm ảnh minh chứng, tài liệu hướng dẫn và slide thuyết trình) được trình bày tại [Báo cáo cuối kỳ (PDF)](../submission/Bao_cao_cuoi_ky_NovelStudio_Nhom_4.pdf).
+
 Kiểm thử trên Windows ngày 26/11/2026. Dữ liệu dùng trong bài thử là tài khoản và tác phẩm giả lập. PostgreSQL 17.12, hai tiến trình FastAPI và Nginx 1.28 chạy thật, chỉ lắng nghe trên loopback. Bản Nginx thử nghiệm dùng địa chỉ loopback thay cho DNS của container. Trình duyệt là Chrome headless qua Playwright.
 
 | Mốc | Phép kiểm tra đã chạy | Kết quả quan sát |

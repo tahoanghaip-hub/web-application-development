@@ -2,13 +2,31 @@
 
 NovelStudio là không gian viết tiểu thuyết cá nhân trên Windows. Tác giả quản lý tác phẩm, chương và lịch sử bản thảo ở Trạm Sáng Tác. Khách đọc các phiên bản tác giả đã chọn xuất bản. Trang Thống kê tổng hợp dữ liệu của tài khoản đang đăng nhập.
 
-## Khởi động từ checkout mới
+## Sản phẩm bàn giao cuối kỳ (PROG2008 — Nhóm 4)
 
-Cài Docker Desktop cho Windows, bật Linux containers và khởi động Docker Engine. Lần build đầu cần Internet để tải image, gói Python và thư viện giao diện. Các trang, phông chữ, biểu đồ và API sau khi build đều được phục vụ cùng origin.
+- **Giảng viên hướng dẫn:** Ngô Việt Anh · **Nhóm thực hiện:** Nhóm 4 (Tạ Hoàng Hải — `BIT250125`, Hoàng Thiên Bảo — `BIT250044`, Nguyễn Xuân Bách — `BIT250037`)
+
+| STT | Sản phẩm (Rubric) | Nội dung & Liên kết trực tiếp |
+|---:|---|---|
+| 1 | **Source code** | Toàn bộ mã nguồn Frontend & Backend trực tiếp tại kho lưu trữ này (`frontend/`, `services/`, `gateway/`, `compose.yaml`, `.env.example`) |
+| 2 | **Database & dữ liệu mẫu** | [ops/init.sql](ops/init.sql), migrations (`services/identity/migrations/`, `services/studio/migrations/`), script nạp dữ liệu demo [ops/Seed-Demo.ps1](ops/Seed-Demo.ps1) / [tests/seed_demo.py](tests/seed_demo.py), dữ liệu mẫu [examples/legacy-demo.json](examples/legacy-demo.json) |
+| 3 | **Báo cáo cuối kỳ** | [Báo cáo PDF (xem trực tiếp)](submission/Bao_cao_cuoi_ky_NovelStudio_Nhom_4.pdf) · [Báo cáo Word (.docx)](submission/Bao_cao_cuoi_ky_NovelStudio_Nhom_4.docx) |
+| 4 | **Tài liệu hướng dẫn** | [Hướng dẫn cài đặt & sử dụng (PDF)](submission/Huong_dan_cai_dat_va_su_dung_NovelStudio.pdf) và hướng dẫn chi tiết bên dưới |
+| 5 | **Slide thuyết trình** | [Slide thuyết trình (.pptx)](submission/Slide_thuyet_trinh_NovelStudio_Nhom_4.pptx) |
+| 6 | **Video demo** | [Link Video demo (Google Drive)](submission/VIDEO_DEMO.md) *(đang chờ cập nhật link)* |
+
+## Khởi động từ máy mới (ứng dụng chính)
+
+### Yêu cầu môi trường
+
+- **Docker Desktop** (bật Linux containers và khởi động Docker Engine; lần build đầu cần Internet để tải image nền, gói Python và thư viện giao diện).
+- **PowerShell** (có sẵn trên Windows) để chạy các script cấu hình và vận hành trong `ops/`.
+- **Python 3** (khuyến nghị 3.12+, gọi qua `py` trên Windows) nếu cần chạy script nạp dữ liệu demo (`ops/Seed-Demo.ps1` / `tests/seed_demo.py`) hoặc bộ kiểm thử tự động (`tests/`).
+- Tất cả trang web, phông chữ, biểu đồ và API sau khi build được phục vụ cùng origin qua Nginx gateway.
 
 Nếu PowerShell báo không tìm thấy `docker`, kiểm tra Docker Desktop đã được cài, sau đó mở một PowerShell mới. Nếu chọn WSL 2 và Windows báo thiếu WSL, mở PowerShell với quyền quản trị và chạy `wsl --install --no-distribution`. Khởi động lại nếu Windows yêu cầu, rồi cài và mở Docker Desktop. Đợi `docker version` hiển thị cả Client và Server trước khi chạy Compose. [Cài Docker Desktop trên Windows](https://docs.docker.com/desktop/setup/install/windows-install/) · [Lệnh WSL](https://learn.microsoft.com/windows/wsl/reference)
 
-Mở PowerShell ở thư mục có `compose.yaml` và chạy các lệnh sau.
+Mở PowerShell tại thư mục gốc chứa `compose.yaml` (sau khi chạy `git clone https://github.com/tahoanghaip-hub/web-application-development.git` hoặc giải nén mã nguồn tải từ GitHub) và chạy lần lượt các lệnh sau:
 
 ```powershell
 docker version
@@ -18,9 +36,45 @@ docker compose config --quiet
 docker compose --profile mailpit up -d --build --wait
 docker compose ps
 Start-Process http://127.0.0.1:8080
+Start-Process http://127.0.0.1:8025
 ```
 
-Lệnh tạo môi trường dùng lại `.env` nếu file đã tồn tại. Với checkout mới, lệnh tạo file từ `.env.example` với ba mật khẩu và một khóa HMAC ngẫu nhiên độc lập. Cũng có thể sao chép mẫu rồi tự điền ba mật khẩu và khóa HMAC. Volume mới sẽ được khởi tạo bằng `ops/init.sql`. Mỗi API tự chạy migration của mình trước khi nhận yêu cầu. Giữ bản sao riêng của `.env`. Sau khi đã có volume, đổi mật khẩu trong PostgreSQL cùng lúc với cấu hình tương ứng.
+- **Trang web chính:** `http://127.0.0.1:8080`
+- **Mailpit (hộp thư kiểm thử OTP đăng ký):** `http://127.0.0.1:8025`
+
+Lệnh `ops/New-Environment.ps1` dùng lại `.env` nếu file đã tồn tại. Với máy mới hoặc thư mục giải nén mới, lệnh sao chép `.env.example` sang `.env` và tự sinh ba mật khẩu PostgreSQL (`POSTGRES_PASSWORD`, `IDENTITY_DB_PASSWORD`, `STUDIO_DB_PASSWORD`) cùng khóa `VERIFICATION_HMAC_KEY` ngẫu nhiên độc lập. Bạn cũng có thể sao chép `.env.example` thành `.env` rồi tự điền các giá trị giữ chỗ này (tuyệt đối không đưa `.env` thật lên Git). Volume PostgreSQL mới được khởi tạo bằng `ops/init.sql`, và mỗi dịch vụ API tự chạy Alembic migration trước khi nhận yêu cầu. Sau khi đã có volume, nếu đổi mật khẩu trong PostgreSQL thì phải đổi đồng bộ trong `.env`.
+
+## Dựng và nạp dữ liệu mẫu cho môi trường demo riêng
+
+Nếu muốn dựng nhanh một môi trường trình chiếu tách biệt hoàn toàn với dữ liệu mẫu (10 truyện công khai, 7 truyện riêng tư để kiểm thử phân trang, 3 tài khoản tác giả và 1 tài khoản admin) mà không ảnh hưởng đến project chính ở cổng `8080`, chạy script `ops/Seed-Demo.ps1` (yêu cầu có Docker và Python 3):
+
+```powershell
+powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\ops\Seed-Demo.ps1
+```
+
+- **Project Compose riêng:** `novelstudio-qa-demo` (cấu hình lưu tại `.env.demo`, volume riêng `novelstudio-qa-demo_pgdata`, an toàn khi chạy lại nhiều lần — không nhân đôi dữ liệu).
+- **Cổng truy cập môi trường demo:**
+  - **Ứng dụng web NovelStudio:** `http://127.0.0.1:18083` (`http://127.0.0.1:18083/index.html`)
+  - **Mailpit (xem OTP đăng ký):** `http://127.0.0.1:28083`
+- **Xác nhận seed thành công:**
+  1. Script `ops/Seed-Demo.ps1` kết thúc với mã thoát `0`, log in ra `PASS guest sees all 10 demo novels ...`, `PASS after pagination: public=10, author totals=[11, 3, 3]`, `account demo-admin: ... (users=4)`, cùng 2 dòng địa chỉ `Home page` và `Mailpit`.
+  2. Mở `http://127.0.0.1:18083/index.html` thấy đủ 10 truyện công khai; đọc *Con đò sông Hương Mộng* thấy chương *Chuyến đò sương* (chương riêng tư bị ẩn) và *Lữ khách trong gương* chỉ hiện bản đã xuất bản (không lộ *BẢN NHÁP MỚI*).
+  3. Mở `http://127.0.0.1:28083` thấy giao diện Mailpit chứa các email OTP xác minh tài khoản demo.
+- **Tài khoản mẫu và nơi lấy mật khẩu (không ghi mật khẩu trong README):**
+  - Toàn bộ mật khẩu ngẫu nhiên của môi trường demo được script sinh cục bộ trong file `.env.demo` (nằm cạnh `compose.yaml`, đã được `.gitignore` loại trừ). Mở `.env.demo` để lấy giá trị các biến mật khẩu tương ứng:
+
+| Vai trò | Tên đăng nhập | Email đăng nhập | Bút danh | Biến chứa mật khẩu trong `.env.demo` |
+|---|---|---|---|---|
+| Author | `demo-minhanh` | `demo-minhanh@example.com` | Minh Anh | `DEMO_PASSWORD_1` |
+| Author | `demo-quanghuy` | `demo-quanghuy@example.com` | Quang Huy | `DEMO_PASSWORD_2` |
+| Author | `demo-thuytien` | `demo-thuytien@example.com` | Thủy Tiên | `DEMO_PASSWORD_3` |
+| Admin | `demo-admin` | — *(dùng tên đăng nhập)* | `demo-admin` | `DEMO_ADMIN_PASSWORD` |
+
+- Để xóa hoàn toàn project demo và volume dữ liệu mẫu của nó (chỉ ảnh hưởng `novelstudio-qa-demo`):
+
+```powershell
+powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\ops\Seed-Demo.ps1 -Reset
+```
 
 ## Email xác minh đăng ký
 
@@ -129,4 +183,4 @@ py -m venv .venv
 docker compose --env-file .env.example --profile mailpit -p novelstudio-qa down -v
 ```
 
-[Kiến trúc, use case, ERD và danh sách API](docs/full-stack.md) · [Kết quả kiểm thử, ảnh chạy thật và đối chiếu rubric](docs/verification.md). Các báo cáo frontend ban đầu trong `docs/` được giữ lại làm tài liệu lịch sử.
+Tài liệu thiết kế (Use Case, kiến trúc, ERD 8 bảng, API) và kết quả kiểm thử bản chốt nằm tại [Báo cáo cuối kỳ (PDF)](submission/Bao_cao_cuoi_ky_NovelStudio_Nhom_4.pdf). Các tệp trong `docs/` (gồm [full-stack.md](docs/full-stack.md), [verification.md](docs/verification.md) và các báo cáo frontend giai đoạn đầu) được giữ lại làm tài liệu lịch sử phát triển.
